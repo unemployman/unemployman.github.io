@@ -1,0 +1,20 @@
+# Copiare in .github/workflows/. Ogni lunedì rinnova il token Instagram (vale 60 giorni dal rinnovo) e lo
+# riscrive nel Secret IG_TOKEN senza stamparlo. Secret: IG_TOKEN, GH_PAT (token GitHub con «Secrets: read and write»).
+name: dm-auto-token
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rinnova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rinnova il token
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: python3 dm_auto/dm_auto.py rinnova

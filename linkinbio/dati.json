@@ -1,0 +1,258 @@
+{
+  "_nota": "Dati del link in bio e delle mini-guide. Le voci con «posto» prendono nome, cosa, trucco, quando e coordinate da ../mappa_pubblica/posti.csv; le altre hanno i testi qui, con la fonte in «fonte». Niente prezzi, alloggi o nomi di persone.",
+  "profilo": {
+    "nome": "UnemployMan",
+    "riga": "Disoccupato in giro per Asia e Australia",
+    "sotto": "Posti veri, girati col mio telefono. Guide corte, gratis, da salvare.",
+    "instagram": "https://www.instagram.com/unemploy_man/",
+    "tiktok": "https://www.tiktok.com/@unemploy_man"
+  },
+  "guide": [
+    {
+      "chiave": "2027",
+      "file": "2027",
+      "titolo": "Dove andare nel 2027",
+      "bottone": "Dove andare nel 2027: 10 posti col mese giusto",
+      "promessa": "10 posti in Asia per il 2027, ognuno col mese in cui rende di più.",
+      "numerata": true,
+      "voci": [
+        { "posto": "d01", "puntata": 1 },
+        { "posto": "d02", "puntata": 2 },
+        { "posto": "d03", "puntata": 3 },
+        { "posto": "d04", "puntata": 4 },
+        { "posto": "d05", "puntata": 5 },
+        { "posto": "d06", "puntata": 6 },
+        { "posto": "d07", "puntata": 7 },
+        { "posto": "d08", "puntata": 8 },
+        {
+          "posto": "d09",
+          "puntata": 9,
+          "cosa": "Il fiume Nho Quế, verde smeraldo, visto dal passo Mã Pí Lèng sul loop di Ha Giang: sotto scorre nel canyon di Tu San.",
+          "quando": "ottobre e novembre, a piogge finite, col cielo più limpido; da fine ottobre fiorisce il grano saraceno",
+          "fonte": "didascalia verificata del reel 46"
+        },
+        {
+          "posto": "d10",
+          "puntata": 10,
+          "cosa": "Wat Rong Khun: per arrivare alla sala principale si attraversa un ponte sopra centinaia di mani tese.",
+          "quando": "da novembre a gennaio, nella stagione fresca e secca; a febbraio può arrivare la foschia",
+          "fonte": "didascalia verificata del reel 47"
+        }
+      ]
+    },
+    {
+      "chiave": "PIOGGIA",
+      "file": "pioggia",
+      "titolo": "Thailandia con la pioggia",
+      "bottone": "Thailandia con la pioggia: quale mare in quale mese",
+      "promessa": "Stessa estate, due mari: a giugno Krabi sotto il diluvio, a luglio Koh Tao col sole. Ecco come scegliere.",
+      "voci": [
+        {
+          "titolo": "Da metà maggio a metà ottobre: vai sul golfo",
+          "testo": "In quei mesi la costa più colpita è quella delle Andamane: Phuket, Phang Nga, Krabi. Sul golfo (Koh Samui, Koh Phangan, Koh Tao) il mare è più calmo fino ad agosto.",
+          "fonte": "didascalia verificata del reel 50; posti.csv (Koh Tao, Koh Phangan)"
+        },
+        {
+          "titolo": "Novembre e dicembre: fai il contrario",
+          "testo": "Sul golfo il grosso arriva dopo, col monsone di nord-est: tra novembre e dicembre lì ci sono le alluvioni. Sulle Andamane, a Krabi e Railay, da novembre il mare torna calmo.",
+          "fonte": "didascalia verificata del reel 50; posti.csv (Railay)"
+        },
+        {
+          "titolo": "Il parco di Ang Thong chiude",
+          "testo": "Da novembre a metà dicembre il parco marino di Ang Thong di solito resta chiuso per il monsone.",
+          "posto": "thalenai",
+          "fonte": "posti.csv"
+        },
+        {
+          "titolo": "La pausa di luglio",
+          "testo": "Tra fine giugno e luglio spesso c'è una pausa di una o due settimane con meno pioggia.",
+          "fonte": "didascalia verificata del reel 50"
+        },
+        {
+          "titolo": "Cosa portare: il poncho",
+          "testo": "Tienilo sotto la sella: in scooter l'ombrello non serve a niente.",
+          "fonte": "didascalia verificata del reel 50"
+        },
+        {
+          "titolo": "Cosa rende di più con la pioggia: Khao Sok",
+          "testo": "Sul lago Cheow Lan c'è meno gente e la nebbia tra le rocce fa l'effetto film. Il lago si gira solo in barca, dalla diga di Ratchaprapha.",
+          "posto": "cheowlan",
+          "fonte": "posti.csv"
+        }
+      ]
+    },
+    {
+      "chiave": "AI",
+      "file": "ai",
+      "titolo": "5 posti che sembrano fatti con l'AI",
+      "bottone": "5 posti che sembrano fatti con l'AI, e come arrivarci",
+      "promessa": "Sono veri: li ho girati io col telefono. Ecco come arrivarci.",
+      "numerata": true,
+      "voci": [
+        {
+          "titolo": "Pha Chor, Thailandia",
+          "testo": "Torri di terra alte una trentina di metri nel parco nazionale di Mae Wang, a circa 50 km da Chiang Mai.",
+          "arrivo": "Non ci sono mezzi pubblici: ci vai in scooter o in auto, oppure con un tour che lo abbina al Doi Inthanon. Lì intorno non ci sono benzinai.",
+          "maps": "Pha Chor, Mae Wang National Park",
+          "fonte": "didascalia verificata del reel 48; thainationalparks.com, chiangmaicitylife.com, theblondtravels.com"
+        },
+        {
+          "titolo": "Phnom Sampeau, Cambogia",
+          "testo": "Al tramonto più di un milione di pipistrelli esce dalla grotta.",
+          "arrivo": "È poco fuori Battambang, verso sud-ovest: mezz'ora circa in tuk-tuk o in scooter. Arriva almeno tre quarti d'ora prima del tramonto.",
+          "maps": "Phnom Sampeau, Battambang",
+          "fonte": "didascalia verificata del reel 48; lonelyplanet.com, theculturetrip.com"
+        },
+        {
+          "titolo": "Liziba, Chongqing, Cina",
+          "testo": "La fermata della linea 2 sta dentro un palazzo di 19 piani: il treno lo vedi uscire dalla piazza lì sotto.",
+          "arrivo": "Prendi la linea 2 della metro fino a Liziba. Per vederlo da fuori esci dalla stazione e scendi alla piattaforma panoramica sotto il palazzo.",
+          "maps": "Liziba Station, Chongqing",
+          "fonte": "didascalia verificata del reel 48; en.wikipedia.org/wiki/Liziba_station, trip.com"
+        },
+        {
+          "titolo": "Zhangjiajie, Cina",
+          "testo": "Secondo la provincia i pilastri di arenaria hanno ispirato le montagne di Avatar. A Yuanjiajie uno si chiama proprio Hallelujah Mountain.",
+          "arrivo": "Bus da Zhangjiajie a Wulingyuan, poi il bus del parco fino all'ascensore Bailong, che sale la parete in un paio di minuti; in cima un altro bus porta a Yuanjiajie. Chiedi «Bailong tianti»: sui bus del parco non c'è l'inglese.",
+          "maps": "Yuanjiajie, Zhangjiajie",
+          "fonte": "didascalia verificata del reel 48; travelchinaguide.com, chinadiscovery.com"
+        },
+        {
+          "titolo": "Furong, Cina",
+          "testo": "Un borgo antico sospeso su una cascata di 60 metri. Vacci la sera, quando si illumina.",
+          "arrivo": "Treno veloce da Zhangjiajie Ovest a Furongzhen, una mezz'ora; dalla stazione al borgo ci sono circa 5 km in navetta o taxi.",
+          "maps": "Furong Ancient Town, Yongshun",
+          "fonte": "didascalia verificata del reel 48; chinadiscovery.com, chinahighlights.com"
+        }
+      ]
+    },
+    {
+      "chiave": "LOOP",
+      "file": "loop",
+      "titolo": "Mae Hong Son Loop",
+      "bottone": "Mae Hong Son Loop: le tappe del giro in moto",
+      "promessa": "Il giro in moto che quasi nessuno fa in Thailandia: circa 600 km da Chiang Mai e ritorno, vicino al Myanmar.",
+      "voci": [
+        {
+          "titolo": "Quando",
+          "testo": "Da novembre a gennaio, col fresco e il secco. Chi si ferma a Pai si perde il meglio.",
+          "posto": "maehongson",
+          "fonte": "posti.csv; reel Nord Thailandia"
+        },
+        {
+          "titolo": "Pai",
+          "testo": "Il ponte di bambù Boon Ko Ku So è lungo 815 metri: l'hanno costruito gli abitanti nel 2016, perché i monaci arrivassero all'elemosina del mattino senza calpestare il riso.",
+          "maps": "Boon Ko Ku So Bamboo Bridge, Pai",
+          "fonte": "didascalia verificata del reel Nord Thailandia"
+        },
+        {
+          "titolo": "Tham Lod",
+          "testo": "Il fiume passa dentro la montagna e lo attraversi in zattera. Si entra solo con una guida e la sua lanterna; dentro ci sono bare di legno di oltre 1.200 anni. Al tramonto migliaia di rondoni rientrano tutti insieme.",
+          "maps": "Tham Lod Cave, Pang Mapha",
+          "fonte": "didascalia verificata del reel Nord Thailandia"
+        },
+        {
+          "titolo": "Ban Jabo",
+          "testo": "I noodle con le gambe sospese sul vuoto. Vai la mattina presto, quando la nebbia riempie ancora la valle. Il martedì è chiuso.",
+          "maps": "Ban Jabo Noodle, Pang Mapha",
+          "fonte": "didascalia verificata del reel Nord Thailandia; posti.csv"
+        },
+        {
+          "titolo": "Mae Hong Son",
+          "testo": "È nata nel 1831 come campo per addestrare elefanti. Alla Camera di Commercio ti danno il certificato delle 1.864 curve, caffè compreso.",
+          "posto": "maehongson",
+          "fonte": "didascalia verificata del reel Nord Thailandia; posti.csv"
+        }
+      ]
+    },
+    {
+      "chiave": "COSTA",
+      "file": "costa",
+      "titolo": "Costa est dell'Australia in auto",
+      "bottone": "Costa est dell'Australia in auto, tappa per tappa",
+      "promessa": "Da Gold Coast a Cairns in auto: le tappe da non saltare, da sud a nord, e i trucchi per farla bene.",
+      "numerata": true,
+      "voci": [
+        {
+          "posto": "maheno",
+          "extra": "Molti noleggi vietano isole e spiagge: ci vai in tour 4x4 da Rainbow Beach.",
+          "fonte": "posti.csv; didascalia verificata del reel 32"
+        },
+        { "posto": "monrepos" },
+        { "posto": "musgrave" },
+        { "posto": "hillsborough" },
+        { "posto": "whitehaven" },
+        {
+          "posto": "magnetic",
+          "extra": "L'auto la lasci al parcheggio del porto di Townsville e prendi il traghetto a piedi.",
+          "fonte": "posti.csv; didascalia verificata del reel 32"
+        },
+        { "posto": "daintree" }
+      ],
+      "trucchi_titolo": "I trucchi del viaggio",
+      "trucchi": [
+        {
+          "titolo": "Auto di sola andata",
+          "testo": "Ritiro a Gold Coast e consegna a Cairns, così non torni indietro. Chiedi franchigia zero, km illimitati e secondo guidatore, e prenota presto con la cancellazione gratuita.",
+          "fonte": "reel 32 e la sua didascalia verificata"
+        },
+        {
+          "titolo": "Leggi il contratto",
+          "testo": "Molti noleggi vietano isole, spiagge e guadi.",
+          "fonte": "didascalia verificata del reel 32"
+        },
+        {
+          "titolo": "Mare con le meduse",
+          "testo": "Da novembre a maggio, a nord di Bundaberg, nel mare ci sono meduse pericolose: muta integrale, spiagge sorvegliate con le reti, oppure le cascate.",
+          "fonte": "didascalia verificata del reel 32"
+        },
+        {
+          "titolo": "Animali senza tour",
+          "testo": "Canguri all'alba a Cape Hillsborough, koala selvatici a Magnetic Island, casuari a Etty Bay: nessuna gita da pagare.",
+          "fonte": "reel 32; posti.csv"
+        }
+      ]
+    },
+    {
+      "chiave": "THAILANDIA",
+      "file": "thailandia",
+      "titolo": "Thailandia: i miei posti",
+      "bottone": "Thailandia: tutti i posti dove sono stato",
+      "promessa": "I posti della Thailandia dove sono stato, zona per zona, ognuno col trucco e il mese giusto.",
+      "sezione": "thailandia"
+    }
+  ],
+  "messaggi": {
+    "2027": {
+      "scorciatoia": "dove27",
+      "saluto": "Ciao! Ecco la guida: i 10 posti dove andare nel 2027, ognuno col mese giusto 👉",
+      "domanda": "Tu quale prenoti per primo?"
+    },
+    "PIOGGIA": {
+      "scorciatoia": "pioggia",
+      "saluto": "Ciao! Eccola: quale mare scegliere in Thailandia mese per mese, così la pioggia la eviti (o te la godi) 👉",
+      "domanda": "Tu in che mese pensavi di andarci?"
+    },
+    "AI": {
+      "scorciatoia": "postiai",
+      "saluto": "Ciao! Ecco i 5 posti che sembrano finti, con come arrivarci 👉",
+      "domanda": "Quale pensavi fosse fatto con l'AI?"
+    },
+    "LOOP": {
+      "scorciatoia": "loop",
+      "saluto": "Ciao! Ecco il Mae Hong Son Loop tappa per tappa, con i trucchi che servono davvero 👉",
+      "domanda": "Lo faresti in scooter o in macchina?"
+    },
+    "COSTA": {
+      "scorciatoia": "costaest",
+      "saluto": "Ciao! Ecco la costa est dell'Australia in auto, da sud a nord, con le tappe da non saltare 👉",
+      "domanda": "La faresti in van o in auto?"
+    },
+    "THAILANDIA": {
+      "scorciatoia": "thai",
+      "saluto": "Ciao! Ecco tutti i miei posti in Thailandia, zona per zona, col trucco di ognuno 👉",
+      "domanda": "Dove vai? Ti dico cosa non saltare"
+    }
+  },
+  "invito": "Se ti va di non perderti le prossime, seguimi, ma solo se ti piace quello che faccio 😄"
+}

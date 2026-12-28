@@ -1,0 +1,37 @@
+# Rigenera e pubblica il sito delle guide: a ogni modifica e ogni giorno alle 12:20 italiane,
+# così la guida 2027 mostra solo le puntate già uscite (una al giorno dal 01 al 10/01/2027 alle 12).
+name: sito
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Puntate uscite
+        id: puntate
+        run: |
+          oggi=$(TZ=Europe/Rome date +%Y%m%d); ora=$(TZ=Europe/Rome date +%H)
+          if [ "$oggi" -lt 20270101 ]; then n=0
+          elif [ "$oggi" -gt 20270110 ]; then n=10
+          else n=$((10#${oggi:6:2})); [ "$ora" -lt 12 ] && n=$((n-1)); fi
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - name: Genera
+        run: python3 linkinbio/genera.py https://unemployman.github.io --uscita _site --fino-a ${{ steps.puntate.outputs.n }}
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4

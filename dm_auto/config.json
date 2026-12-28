@@ -1,0 +1,10 @@
+{
+  "_nota": "n_reel: quanti reel recenti si controllano. ambigue: parole che valgono solo in MAIUSCOLO o da sole nel commento (AI è anche una preposizione, COSTA sta in «quanto costa»). risposte_pubbliche: a rotazione, per non sembrare spam.",
+  "n_reel": 10,
+  "ambigue": ["AI", "COSTA"],
+  "risposte_pubbliche": [
+    "Ti ho scritto in privato 📩",
+    "Fatto! Guarda nei messaggi 📩",
+    "Mandata in privato, controlla anche in «Richieste» 📩"
+  ]
+}
