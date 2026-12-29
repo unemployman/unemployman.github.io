@@ -1,7 +1,11 @@
 {
  "_nota": "Impronte sha256 troncate: nessun dato leggibile.",
- "ultimo_giro": "",
- "fatti": {},
- "persone": {},
+ "ultimo_giro": "2026-12-29",
+ "fatti": {
+  "5e3de5f36c49efd472c7": "2026-12-29"
+ },
+ "persone": {
+  "ec5625968701946cddf3": "2026-12-29"
+ },
  "falliti": {}
 }
