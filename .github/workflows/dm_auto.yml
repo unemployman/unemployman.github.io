@@ -1,0 +1,39 @@
+# Copiare in .github/workflows/ del repository pubblico delle guide (cartella dm_auto/ nella radice).
+# Ogni 10 minuti (fuori dallo scoccare dell'ora, quando GitHub ritarda i cron) legge i commenti dei reel
+# e manda i messaggi privati. Secret: IG_TOKEN. Variabile: DM_BASE_URL.
+name: dm-auto
+on:
+  # schedule: attivato dopo il giro di prova
+  #   - cron: "7-59/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Solo prova (non manda niente)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: dm-auto
+  cancel-in-progress: false
+jobs:
+  giro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Giro dei commenti
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DM_BASE_URL: ${{ vars.DM_BASE_URL }}
+          PROVA: ${{ github.event_name == 'workflow_dispatch' && inputs.prova && '--prova' || '' }}
+        run: python3 dm_auto/dm_auto.py giro $PROVA --messaggi dm_auto/messaggi.md --config dm_auto/config.json --stato dm_auto/stato.json
+      - name: Salva lo stato
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dm_auto/stato.json
+          git diff --cached --quiet && exit 0
+          git commit -m "dm_auto: stato"
+          git pull --rebase && git push
