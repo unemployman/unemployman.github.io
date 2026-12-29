@@ -37,6 +37,7 @@ from typing import Any, Protocol, Self
 
 QUI = Path(__file__).resolve().parent
 API = "https://graph.instagram.com/v27.0"
+API_FB = "https://graph.facebook.com/v27.0"  # token «EAA…» della configurazione con accesso unificato (non scade)
 FINESTRA = timedelta(days=7)  # private reply solo entro 7 giorni dal commento
 LIMITE_BYTE = 1000  # testo del messaggio: UTF-8, al massimo 1000 byte
 MAX_TENTATIVI = 3
@@ -239,6 +240,7 @@ def e_mio(c: dict[str, Any], io_id: str, io_nome: str) -> bool:
 @dataclass
 class Config:
     n_reel: int = 10
+    ig_id: str = ""  # serve coi token «EAA…»: lì «me» è l'utente di sistema, non l'account Instagram
     ambigue: set[str] = field(default_factory=lambda: {"AI", "COSTA"})
     risposte_pubbliche: list[str] = field(default_factory=lambda: ["Ti ho scritto in privato 📩"])
 
@@ -247,6 +249,7 @@ class Config:
         d = json.loads(percorso.read_text(encoding="utf-8")) if percorso.exists() else {}
         c = cls()
         c.n_reel = int(d.get("n_reel", c.n_reel))
+        c.ig_id = str(d.get("ig_id", c.ig_id))
         c.ambigue = {a.upper() for a in d.get("ambigue", c.ambigue)}
         c.risposte_pubbliche = d.get("risposte_pubbliche", c.risposte_pubbliche) or c.risposte_pubbliche
         return c
@@ -266,7 +269,7 @@ def giro(
     adesso = adesso or datetime.now(UTC)
     da = adesso - FINESTRA
     conti = {"commenti": 0, "inviati": 0, "saltati": 0, "falliti": 0}
-    io = api.get("me", {"fields": "user_id,username"})
+    io = api.get(cfg.ig_id, {"fields": "id,username"}) if cfg.ig_id else api.get("me", {"fields": "user_id,username"})
     io_id, io_nome = str(io.get("user_id", io.get("id", ""))), io.get("username", "")
     media = api.get(f"{io_id}/media", {"fields": "id,media_product_type,timestamp,permalink", "limit": "25"})
     reel = [m for m in media.get("data", []) if m.get("media_product_type") == "REELS"][: cfg.n_reel]
@@ -377,6 +380,9 @@ def main(argv: list[str] | None = None) -> int:
             if not repo:
                 print("manca GITHUB_REPOSITORY", file=sys.stderr)
                 return 2
+            if token.startswith("EAA"):
+                print("token dell'utente di sistema: non scade, niente da rinnovare")
+                return 0
             rinnova(token, repo)
             return 0
         messaggi = leggi_messaggi(a.messaggi, os.environ.get("DM_BASE_URL"))
@@ -388,14 +394,24 @@ def main(argv: list[str] | None = None) -> int:
             if not a.prova:
                 stato.salva(a.stato, adesso)
 
-        conti = giro(ClientGraph(token), messaggi, cfg, stato, salva, a.prova, adesso)
+        if token.startswith("EAA"):
+            if not cfg.ig_id:
+                raise ErroreConfig("token di tipo Facebook: serve «ig_id» in config.json")
+            api = ClientGraph(token, API_FB)
+        else:
+            cfg.ig_id = ""
+            api = ClientGraph(token)
+        conti = giro(api, messaggi, cfg, stato, salva, a.prova, adesso)
         salva()
         print("giro: " + ", ".join(f"{k} {v}" for k, v in conti.items()))
         return 0
     except ErroreApi as e:
         if e.codice in CODICI_TOKEN:
             tipo = "Instagram" if token.startswith("IG") else "Facebook" if token.startswith("EAA") else "sconosciuto"
-            print(f"TOKEN NON VALIDO ({len(token)} caratteri, tipo {tipo}): rigenerarlo (PASSI.md, passo 6). {e}", file=sys.stderr)
+            print(
+                f"TOKEN NON VALIDO ({len(token)} caratteri, tipo {tipo}): rigenerarlo (PASSI.md, passo 6). {e}",
+                file=sys.stderr,
+            )
         elif e.codice in CODICI_LIMITE:
             print(f"limite di chiamate raggiunto, riprovo al prossimo giro. {e}", file=sys.stderr)
             return 0
