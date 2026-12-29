@@ -72,23 +72,37 @@ def _parola(chiave: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![0-9a-z]){re.escape(chiave)}(?![0-9a-z])", re.IGNORECASE)
 
 
-def trova_parola(testo: str, chiavi: list[str], ambigue: set[str]) -> str | None:
+def trova_parola(
+    testo: str,
+    chiavi: list[str],
+    ambigue: set[str],
+    alias: dict[str, str] | None = None,
+    richieste: set[str] | frozenset[str] = frozenset(),
+) -> str | None:
     """Prima parola chiave presente nel commento, come parola intera.
 
-    Le chiavi «ambigue» (per esempio AI, che in italiano è anche una preposizione, o COSTA in «quanto costa»)
-    valgono solo se scritte in maiuscolo o se il commento è soltanto la parola, con emoji e punteggiatura.
+    Le chiavi «ambigue» (per esempio AI, che in italiano è anche una preposizione, COSTA in «quanto costa»,
+    2027 in «ci vado nel 2027») valgono solo se il commento è soltanto la parola, con emoji e punteggiatura,
+    oppure se scritte in maiuscolo dentro un commento che non è tutto in maiuscolo («QUANTO COSTA?» non vale);
+    le chiavi senza lettere valgono solo da sole. Sotto un reel la cui didascalia chiede quella parola
+    («richieste») valgono come le altre. «alias» porta grafie diverse sulla chiave vera (TAILANDIA → THAILANDIA).
     """
+    alias = alias or {}
     norm = normalizza(testo)
     nudo = re.sub(r"[^0-9a-z]+", "", norm)
+    tutto_maiuscolo = not re.search(r"[a-z]", normalizza(testo, False))
+    candidati = [(c, c) for c in chiavi] + [(a, v) for a, v in alias.items() if v in chiavi]
     trovate: list[tuple[int, str]] = []
-    for chiave in chiavi:
-        k = normalizza(chiave)
-        if chiave.upper() in ambigue:
+    for parola, chiave in candidati:
+        k = normalizza(parola)
+        if chiave.upper() in ambigue and chiave.upper() not in richieste:
             if nudo == k:
                 trovate.append((0, chiave))
                 continue
+            if tutto_maiuscolo or not re.search(r"[a-z]", k):
+                continue
             m = re.search(
-                rf"(?<![0-9A-Za-z]){re.escape(normalizza(chiave, False).upper())}(?![0-9A-Za-z])",
+                rf"(?<![0-9A-Za-z]){re.escape(normalizza(parola, False).upper())}(?![0-9A-Za-z])",
                 normalizza(testo, False),
             )
         else:
@@ -237,11 +251,19 @@ def e_mio(c: dict[str, Any], io_id: str, io_nome: str) -> bool:
 # ---------------------------------------------------------------- giro
 
 
+def testo_privato(messaggio: str, firma: str) -> str:
+    """Messaggio con la firma in fondo, se resta nel limite di byte; altrimenti il messaggio da solo."""
+    con = f"{messaggio}\n\n{firma}" if firma else messaggio
+    return con if len(con.encode("utf-8")) <= LIMITE_BYTE else messaggio
+
+
 @dataclass
 class Config:
-    n_reel: int = 10
+    n_reel: int = 20
     ig_id: str = ""  # serve coi token «EAA…»: lì «me» è l'utente di sistema, non l'account Instagram
-    ambigue: set[str] = field(default_factory=lambda: {"AI", "COSTA"})
+    ambigue: set[str] = field(default_factory=lambda: {"AI", "COSTA", "2027"})
+    alias: dict[str, str] = field(default_factory=dict)
+    firma: str = ""  # riga in fondo a ogni messaggio privato (es. «🤖 Messaggio automatico»), se ci sta nel limite
     risposte_pubbliche: list[str] = field(default_factory=lambda: ["Ti ho scritto in privato 📩"])
 
     @classmethod
@@ -251,6 +273,8 @@ class Config:
         c.n_reel = int(d.get("n_reel", c.n_reel))
         c.ig_id = str(d.get("ig_id", c.ig_id))
         c.ambigue = {a.upper() for a in d.get("ambigue", c.ambigue)}
+        c.alias = {k.upper(): v.upper() for k, v in d.get("alias", c.alias).items()}
+        c.firma = str(d.get("firma", c.firma))
         c.risposte_pubbliche = d.get("risposte_pubbliche", c.risposte_pubbliche) or c.risposte_pubbliche
         return c
 
@@ -271,15 +295,17 @@ def giro(
     conti = {"commenti": 0, "inviati": 0, "saltati": 0, "falliti": 0}
     io = api.get(cfg.ig_id, {"fields": "id,username"}) if cfg.ig_id else api.get("me", {"fields": "user_id,username"})
     io_id, io_nome = str(io.get("user_id", io.get("id", ""))), io.get("username", "")
-    media = api.get(f"{io_id}/media", {"fields": "id,media_product_type,timestamp,permalink", "limit": "25"})
+    media = api.get(f"{io_id}/media", {"fields": "id,media_product_type,timestamp,permalink,caption", "limit": "50"})
     reel = [m for m in media.get("data", []) if m.get("media_product_type") == "REELS"][: cfg.n_reel]
     chiavi = list(messaggi)
     for m in reel:
+        didascalia = normalizza(m.get("caption", "") or "")
+        richieste = {k.upper() for k in chiavi if _parola(normalizza(k)).search(didascalia)}
         for c in commenti_recenti(api, m["id"], da):
             conti["commenti"] += 1
             if e_mio(c, io_id, io_nome):
                 continue
-            chiave = trova_parola(c.get("text", ""), chiavi, cfg.ambigue)
+            chiave = trova_parola(c.get("text", ""), chiavi, cfg.ambigue, cfg.alias, richieste)
             if not chiave:
                 continue
             k = impronta("c", c["id"])
@@ -304,7 +330,11 @@ def giro(
                 continue
             try:
                 api.post(
-                    f"{io_id}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": messaggi[chiave]}}
+                    f"{io_id}/messages",
+                    {
+                        "recipient": {"comment_id": c["id"]},
+                        "message": {"text": testo_privato(messaggi[chiave], cfg.firma)},
+                    },
                 )
             except ErroreApi as e:
                 if e.codice in CODICI_TOKEN or e.codice in CODICI_LIMITE:

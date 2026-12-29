@@ -1,14 +1,27 @@
 {
-  "_nota": "n_reel: quanti reel recenti si controllano. ambigue: parole che valgono solo in MAIUSCOLO o da sole nel commento (AI è anche una preposizione, COSTA sta in «quanto costa»). risposte_pubbliche: a rotazione, per non sembrare spam. ig_id: id dell'account Instagram @unemploy_man, usato coi token «EAA…».",
-  "n_reel": 10,
+  "_nota": "n_reel: quanti reel recenti si controllano. ambigue: parole che valgono solo da sole, o in MAIUSCOLO dentro un commento non tutto maiuscolo, salvo sotto i reel la cui didascalia le chiede (AI è anche una preposizione, COSTA sta in «quanto costa», 2027 in «ci vado nel 2027»). alias: grafie diverse portate sulla parola vera. firma: riga in fondo a ogni messaggio privato. risposte_pubbliche: a rotazione, per non sembrare spam. ig_id: id dell'account Instagram @unemploy_man, usato coi token «EAA…».",
+  "n_reel": 20,
   "ambigue": [
     "AI",
-    "COSTA"
+    "COSTA",
+    "2027",
+    "THAILANDIA",
+    "PIOGGIA"
   ],
   "risposte_pubbliche": [
     "Ti ho scritto in privato 📩",
     "Fatto! Guarda nei messaggi 📩",
-    "Mandata in privato, controlla anche in «Richieste» 📩"
+    "Mandata in privato, controlla anche in «Richieste» 📩",
+    "Arrivata nei messaggi 📩 Buon viaggio!",
+    "Ti ho mandato la guida in privato ✈️",
+    "Guarda nei DM, c'è anche la mappa da salvare 📍",
+    "Inviata! Se non la vedi, guarda in «Richieste» 📩"
   ],
-  "ig_id": "17841463680913356"
+  "ig_id": "17841463680913356",
+  "alias": {
+    "TAILANDIA": "THAILANDIA",
+    "THAILAND": "THAILANDIA",
+    "PIOGGE": "PIOGGIA"
+  },
+  "firma": "🤖 Messaggio automatico: per tutto il resto scrivimi pure qui."
 }

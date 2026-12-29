@@ -34,6 +34,7 @@ def commento(cid: str, testo: str, ore_fa: float = 1, persona: str = "p1", **ext
 class ApiFinta:
     def __init__(self, commenti: dict[str, list[dict[str, Any]]], errori: dict[str, d.ErroreApi] | None = None):
         self.commenti = commenti
+        self.didascalie: dict[str, str] = {}
         self.errori = errori or {}
         self.post_fatti: list[tuple[str, dict[str, Any]]] = []
 
@@ -43,7 +44,13 @@ class ApiFinta:
         if percorso == "111/media":
             return {
                 "data": [
-                    {"id": m, "media_product_type": "REELS", "permalink": f"https://ig/{m}"} for m in self.commenti
+                    {
+                        "id": m,
+                        "media_product_type": "REELS",
+                        "permalink": f"https://ig/{m}",
+                        "caption": self.didascalie.get(m, ""),
+                    }
+                    for m in self.commenti
                 ]
                 + [{"id": "foto", "media_product_type": "FEED"}]
             }
@@ -92,6 +99,29 @@ class TestParole(unittest.TestCase):
         self.assertEqual(self.t("mandami AI per favore"), "AI")
         self.assertEqual(self.t("Costa!"), "COSTA")
 
+    def test_tutto_maiuscolo_e_numeri(self) -> None:
+        self.assertIsNone(self.t("QUANTO COSTA?"))
+        self.assertIsNone(d.trova_parola("ci vado nel 2027!", list(MESSAGGI), {"AI", "COSTA", "2027"}))
+        self.assertEqual(d.trova_parola("2027 🙏", list(MESSAGGI), {"AI", "COSTA", "2027"}), "2027")
+
+    def test_richieste_dalla_didascalia(self) -> None:
+        amb = {"AI", "COSTA", "2027"}
+        self.assertEqual(d.trova_parola("ci vado nel 2027!", list(MESSAGGI), amb, None, {"2027"}), "2027")
+        self.assertEqual(d.trova_parola("MANDAMI AI", list(MESSAGGI), amb, None, {"AI"}), "AI")
+
+    def test_alias(self) -> None:
+        msg = {"THAILANDIA": "y", "PIOGGIA": "z"}
+        al = {"TAILANDIA": "THAILANDIA", "PIOGGE": "PIOGGIA"}
+        self.assertEqual(d.trova_parola("Tailandia", list(msg), {"THAILANDIA"}, al), "THAILANDIA")
+        self.assertIsNone(d.trova_parola("adoro la tailandia", list(msg), {"THAILANDIA"}, al))
+        self.assertEqual(d.trova_parola("piogge per favore", list(msg), set(), al), "PIOGGIA")
+
+    def test_firma(self) -> None:
+        self.assertEqual(d.testo_privato("ciao", "🤖 auto"), "ciao\n\n🤖 auto")
+        self.assertEqual(d.testo_privato("ciao", ""), "ciao")
+        lungo = "x" * 990
+        self.assertEqual(d.testo_privato(lungo, "🤖 auto"), lungo)
+
     def test_prima_parola_nel_testo(self) -> None:
         self.assertEqual(self.t("LOOP e poi 2027"), "LOOP")
 
@@ -128,6 +158,7 @@ class TestMessaggi(unittest.TestCase):
 class TestGiro(unittest.TestCase):
     def test_manda_privato_e_pubblico(self) -> None:
         api = ApiFinta({"r1": [commento("c1", "2027 grazie"), commento("c2", "bellissimo")]})
+        api.didascalie["r1"] = "Dove andare nel 2027, puntata 1"
         conti, stato = esegui(api)
         self.assertEqual(conti["inviati"], 1)
         self.assertEqual(
@@ -137,6 +168,13 @@ class TestGiro(unittest.TestCase):
         self.assertEqual(api.post_fatti[1][0], "c1/replies")
         self.assertIn("📩", api.post_fatti[1][1]["message"])
         self.assertIn(d.impronta("c", "c1"), stato.fatti)
+
+    def test_didascalia_sblocca_ambigua(self) -> None:
+        api = ApiFinta({"r1": [commento("c1", "quanto costa?")], "r2": [commento("c2", "quanto costa?", persona="p2")]})
+        api.didascalie["r1"] = "Commenta COSTA e ti mando la guida"
+        conti, _ = esegui(api)
+        self.assertEqual(conti["inviati"], 1)
+        self.assertEqual(api.post_fatti[0][1]["recipient"]["comment_id"], "c1")
 
     def test_mai_due_volte(self) -> None:
         api = ApiFinta({"r1": [commento("c1", "2027")]})
