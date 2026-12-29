@@ -136,8 +136,10 @@ def _quasi_parola(
 ) -> str | None:
     """Seconda passata, tollerante: parole chiave scritte con un errore di battitura («thailandai», «pioggie»).
 
-    Vale solo per chiavi di almeno 5 lettere (1 errore; 2 da 9 lettere in su). Le ambigue non chieste dalla
-    didascalia valgono solo se il commento è quella sola parola, così «quanto coste» non manda niente.
+    Lettere ripetute sempre ridotte a una («looooop», «cafe» per CAFFE) dalle 4 lettere in su; un errore vero
+    (lettera in più, in meno, sbagliata o scambiata) solo dalle 6 lettere, due dalle 9: su COSTA o LOOP un errore
+    darebbe «costo» o «lupo». Le ambigue non chieste dalla didascalia valgono solo se il commento è quella sola
+    parola.
     """
     parole = re.findall(r"[0-9a-z]+", norm)
     migliore: tuple[int, int, str] | None = None
@@ -145,11 +147,11 @@ def _quasi_parola(
         p = _senza_ripetute(parola)
         for nome, chiave in candidati:
             k = normalizza(nome)
-            if len(k) < 5 or not k.isalpha():
+            if len(k) < 4 or not k.isalpha():
                 continue
             if chiave.upper() in ambigue and chiave.upper() not in richieste and len(parole) != 1:
                 continue
-            massimo = 1 if len(k) < 9 else 2
+            massimo = 0 if len(k) < 6 else 1 if len(k) < 9 else 2
             errori = min(_distanza(p, _senza_ripetute(k)), _distanza(parola, k))
             if errori <= massimo and (migliore is None or (errori, pos) < migliore[:2]):
                 migliore = (errori, pos, chiave)

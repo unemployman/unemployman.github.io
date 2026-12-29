@@ -303,19 +303,21 @@ class ErroriDiBattitura(unittest.TestCase):
             ("caffeee", "CAFFE"),
             ("cafe", "CAFFE"),
             ("caffè per favore", "CAFFE"),
-            ("mi mandi caffr?", "CAFFE"),
+            ("LOOOOP", "LOOP"),
         ]:
             with self.subTest(testo=testo):
                 self.assertEqual(self.trova(testo), atteso)
 
     def test_ambigue_con_errore_solo_da_sole_o_se_chieste(self) -> None:
-        self.assertEqual(self.trova("coste"), "COSTA")
+        self.assertEqual(self.trova("Costaaa"), "COSTA")
+        self.assertIsNone(self.trova("coste"))
+        self.assertIsNone(self.trova("costo"))
         self.assertIsNone(self.trova("quanto coste"))
         self.assertEqual(self.trova("me la mandi la pioggie", frozenset({"PIOGGIA"})), "PIOGGIA")
         self.assertIsNone(self.trova("che pioggie ieri"))
 
     def test_parole_corte_e_numeri_senza_tolleranza(self) -> None:
-        for testo in ["loo", "2028", "al", "lop", "bello", "costo della vita"]:
+        for testo in ["loo", "2028", "al", "lupo", "bello", "costo della vita", "posta", "caffr"]:
             with self.subTest(testo=testo):
                 self.assertIsNone(self.trova(testo))
 
