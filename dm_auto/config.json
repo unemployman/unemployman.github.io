@@ -23,5 +23,12 @@
     "THAILAND": "THAILANDIA",
     "PIOGGE": "PIOGGIA"
   },
-  "firma": "🤖 Messaggio automatico: per tutto il resto scrivimi pure qui."
+  "firma": "🤖 Messaggio automatico: per tutto il resto scrivimi pure qui.",
+  "risponditore": {
+    "_nota": "Risposte pubbliche scritte da Claude ai commenti senza parola chiave (risponditore.py). attivo false: solo bozze nel log del workflow. Si accende solo col sì di Marco.",
+    "attivo": false,
+    "giorni": 3,
+    "max_per_giro": 15,
+    "modello": "claude-opus-5-6"
+  }
 }
