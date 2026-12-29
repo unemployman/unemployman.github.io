@@ -30,13 +30,31 @@ from pathlib import Path
 QUI = Path(__file__).resolve().parent
 DATI = QUI / "dati.json"
 POSTI = QUI.parent / "mappa_pubblica" / "posti.csv"
-LOGO = QUI / "logo.png" if (QUI / "logo.png").exists() else QUI.parents[2] / "documenti" / "account_logo-UnemployMan.png"
+ELENCHI = QUI.parent / "mappa_pubblica"  # elenchi_*.csv: elenco,link,posti,saltati (elenchi Google Maps pubblici)
+LOGO = (
+    QUI / "logo.png" if (QUI / "logo.png").exists() else QUI.parents[2] / "documenti" / "account_logo-UnemployMan.png"
+)
 LIMITE_SCORCIATOIA = 15  # Instagram, Risposte salvate [D: guide di terzi, nessuna pagina ufficiale]
 SOLDI = re.compile(r"[€$฿£¥]|\b(euro|dollar\w*|baht|aud|usd|thb|cny|yuan|rmb|prezz\w*|spes[ae]\w*)\b", re.IGNORECASE)
 
 
 def esc(t: str) -> str:
     return html.escape(t, quote=True)
+
+
+def leggi_elenchi() -> dict[str, str]:
+    """Titolo dell'elenco Google Maps → link di condivisione, dagli elenchi_*.csv già verificati."""
+    out: dict[str, str] = {}
+    for f in sorted(ELENCHI.glob("elenchi_?.csv")):
+        with f.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("link", "").startswith("https://"):
+                    out[r["elenco"].strip()] = r["link"].strip()
+    return out
+
+
+def nome_elenco(titolo: str) -> str:
+    return titolo.split("·", 1)[-1].strip()
 
 
 def maps_coord(lat: str, lon: str) -> str:
@@ -136,6 +154,7 @@ padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var
 text-decoration:none;font-weight:650}
 .altre a span,.bottone span{flex:none;background:var(--giallo);color:#13262e;border-radius:999px;padding:3px 10px;
 font-size:13px;font-weight:800}
+.bottone.mappa{margin-top:14px;min-height:50px;font-size:16px}
 .profili{display:flex;gap:10px;margin:6px 0 0}
 .profili a{flex:1;text-align:center;min-height:50px;display:grid;place-items:center;border-radius:14px;
 background:var(--mare);color:#fff;text-decoration:none;font-weight:700}
@@ -210,6 +229,29 @@ def html_profili(prof: dict) -> str:
     )
 
 
+def html_mappa(link: str | None) -> str:
+    if not link:
+        return ""
+    return (
+        f'<a class="bottone mappa" href="{esc(link)}" rel="noopener">📍 Salva tutti i posti in Google Maps'
+        f"<span>Segui</span></a>"
+    )
+
+
+def html_mappe(elenchi: dict[str, str]) -> str:
+    if not elenchi:
+        return ""
+    voci = "".join(
+        f'<li><a href="{esc(l)}" rel="noopener">📍 {esc(nome_elenco(t))}<span>Segui</span></a></li>'
+        for t, l in elenchi.items()
+    )
+    return (
+        '<h2 class="sez">Mappe da salvare</h2>'
+        "<p>Apri la mappa e tocca «Segui»: i posti restano nelle tue mappe di Google, con le mie note.</p>"
+        f'<ul class="altre">{voci}</ul>'
+    )
+
+
 def costruisci_guida(g: dict, posti: dict, fino_a: int, errori: list[str]) -> tuple[str, int]:
     dove = f"guida {g['chiave']}"
     blocchi = []
@@ -249,6 +291,7 @@ def main() -> int:
     base = a.base.rstrip("/")
     dati = json.loads(DATI.read_text(encoding="utf-8"))
     posti = leggi_posti()
+    elenchi = leggi_elenchi()
     prof, guide = dati["profilo"], dati["guide"]
     errori: list[str] = []
 
@@ -260,7 +303,7 @@ def main() -> int:
         corpo = (
             f'<header><div class="wrap"><a class="su" href="index.html">← UnemployMan</a>'
             f"<h1>{esc(g['titolo'])}</h1><p>{esc(g['promessa'])}</p>"
-            f'<span class="chiave">Salvala: è gratis</span></div></header>'
+            f'<span class="chiave">Salvala: è gratis</span>{html_mappa(elenchi.get(g.get("elenco", "")))}</div></header>'
             f'<main><div class="wrap">{corpo_voci}'
             f'<h2 class="sez">Altre guide</h2>{html_altre(guide, g["file"])}'
             f'<h2 class="sez">Seguimi</h2>{html_profili(prof)}</div></main>'
@@ -278,6 +321,7 @@ def main() -> int:
         f"<h1>{esc(prof['nome'])}</h1><p>{esc(prof['riga'])}</p></div></header>"
         f'<main><div class="wrap"><p>{esc(prof["sotto"])}</p>'
         f'<h2 class="sez">Le guide</h2><ul class="altre">{bottoni}</ul>'
+        f"{html_mappe(elenchi)}"
         f'<h2 class="sez">Seguimi</h2>{html_profili(prof)}'
         f'<h2 class="sez">Commenta la parola sotto il reel</h2>'
         f"<p>Scrivi la parola nei commenti e ti mando la guida in privato.</p>"
@@ -329,7 +373,9 @@ def main() -> int:
     for g in guide:
         m = dati["messaggi"][g["chiave"]]
         url = f"{base}/{g['file']}.html"
-        testo = f"{m['saluto']} {url}\n{invito}\n{m['domanda']}"
+        mappa = elenchi.get(g.get("elenco", ""))
+        riga_mappa = f"\n📍 E qui la mappa da salvare in Google Maps: {mappa}" if mappa else ""
+        testo = f"{m['saluto']} {url}{riga_mappa}\n{invito}\n{m['domanda']}"
         for campo in ("saluto", "domanda"):
             controlla_soldi(m[campo], f"messaggio {g['chiave']}", errori)
         if len(m["scorciatoia"]) > LIMITE_SCORCIATOIA:

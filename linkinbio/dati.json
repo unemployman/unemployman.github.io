@@ -16,14 +16,38 @@
       "promessa": "10 posti in Asia per il 2027, ognuno col mese in cui rende di più.",
       "numerata": true,
       "voci": [
-        { "posto": "d01", "puntata": 1 },
-        { "posto": "d02", "puntata": 2 },
-        { "posto": "d03", "puntata": 3 },
-        { "posto": "d04", "puntata": 4 },
-        { "posto": "d05", "puntata": 5 },
-        { "posto": "d06", "puntata": 6 },
-        { "posto": "d07", "puntata": 7 },
-        { "posto": "d08", "puntata": 8 },
+        {
+          "posto": "d01",
+          "puntata": 1
+        },
+        {
+          "posto": "d02",
+          "puntata": 2
+        },
+        {
+          "posto": "d03",
+          "puntata": 3
+        },
+        {
+          "posto": "d04",
+          "puntata": 4
+        },
+        {
+          "posto": "d05",
+          "puntata": 5
+        },
+        {
+          "posto": "d06",
+          "puntata": 6
+        },
+        {
+          "posto": "d07",
+          "puntata": 7
+        },
+        {
+          "posto": "d08",
+          "puntata": 8
+        },
         {
           "posto": "d09",
           "puntata": 9,
@@ -38,7 +62,8 @@
           "quando": "da novembre a gennaio, nella stagione fresca e secca; a febbraio può arrivare la foschia",
           "fonte": "didascalia verificata del reel 47"
         }
-      ]
+      ],
+      "elenco": "UnemployMan · Dove andare nel 2027"
     },
     {
       "chiave": "PIOGGIA",
@@ -79,7 +104,8 @@
           "posto": "cheowlan",
           "fonte": "posti.csv"
         }
-      ]
+      ],
+      "elenco": "UnemployMan · Thailandia con la pioggia"
     },
     {
       "chiave": "AI",
@@ -124,7 +150,8 @@
           "maps": "Furong Ancient Town, Yongshun",
           "fonte": "didascalia verificata del reel 48; chinadiscovery.com, chinahighlights.com"
         }
-      ]
+      ],
+      "elenco": "UnemployMan · 5 posti che sembrano AI"
     },
     {
       "chiave": "LOOP",
@@ -163,7 +190,8 @@
           "posto": "maehongson",
           "fonte": "didascalia verificata del reel Nord Thailandia; posti.csv"
         }
-      ]
+      ],
+      "elenco": "UnemployMan · Mae Hong Son Loop"
     },
     {
       "chiave": "COSTA",
@@ -178,16 +206,26 @@
           "extra": "Molti noleggi vietano isole e spiagge: ci vai in tour 4x4 da Rainbow Beach.",
           "fonte": "posti.csv; didascalia verificata del reel 32"
         },
-        { "posto": "monrepos" },
-        { "posto": "musgrave" },
-        { "posto": "hillsborough" },
-        { "posto": "whitehaven" },
+        {
+          "posto": "monrepos"
+        },
+        {
+          "posto": "musgrave"
+        },
+        {
+          "posto": "hillsborough"
+        },
+        {
+          "posto": "whitehaven"
+        },
         {
           "posto": "magnetic",
           "extra": "L'auto la lasci al parcheggio del porto di Townsville e prendi il traghetto a piedi.",
           "fonte": "posti.csv; didascalia verificata del reel 32"
         },
-        { "posto": "daintree" }
+        {
+          "posto": "daintree"
+        }
       ],
       "trucchi_titolo": "I trucchi del viaggio",
       "trucchi": [
@@ -211,7 +249,8 @@
           "testo": "Canguri all'alba a Cape Hillsborough, koala selvatici a Magnetic Island, casuari a Etty Bay: nessuna gita da pagare.",
           "fonte": "reel 32; posti.csv"
         }
-      ]
+      ],
+      "elenco": "UnemployMan · Australia"
     },
     {
       "chiave": "THAILANDIA",
@@ -219,7 +258,8 @@
       "titolo": "Thailandia: i miei posti",
       "bottone": "Thailandia: tutti i posti dove sono stato",
       "promessa": "I posti della Thailandia dove sono stato, zona per zona, ognuno col trucco e il mese giusto.",
-      "sezione": "thailandia"
+      "sezione": "thailandia",
+      "elenco": "UnemployMan · Thailandia"
     }
   ],
   "messaggi": {
