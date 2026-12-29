@@ -109,7 +109,51 @@ def trova_parola(
             m = _parola(k).search(norm)
         if m:
             trovate.append((m.start(), chiave))
-    return min(trovate)[1] if trovate else None
+    if trovate:
+        return min(trovate)[1]
+    return _quasi_parola(norm, candidati, ambigue, richieste)
+
+
+def _senza_ripetute(s: str) -> str:
+    """«baliii» → «bali», «caffeee» → «cafe»: le lettere ripetute di fila contano una volta."""
+    return re.sub(r"(.)\1+", r"\1", s)
+
+
+def _distanza(a: str, b: str) -> int:
+    """Errori di battitura tra due parole: lettera in più, in meno, sbagliata o due lettere scambiate."""
+    d = [[i + j if i * j == 0 else 0 for j in range(len(b) + 1)] for i in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            costo = a[i - 1] != b[j - 1]
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + costo)
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[len(a)][len(b)]
+
+
+def _quasi_parola(
+    norm: str, candidati: list[tuple[str, str]], ambigue: set[str], richieste: set[str] | frozenset[str]
+) -> str | None:
+    """Seconda passata, tollerante: parole chiave scritte con un errore di battitura («thailandai», «pioggie»).
+
+    Vale solo per chiavi di almeno 5 lettere (1 errore; 2 da 9 lettere in su). Le ambigue non chieste dalla
+    didascalia valgono solo se il commento è quella sola parola, così «quanto coste» non manda niente.
+    """
+    parole = re.findall(r"[0-9a-z]+", norm)
+    migliore: tuple[int, int, str] | None = None
+    for pos, parola in enumerate(parole):
+        p = _senza_ripetute(parola)
+        for nome, chiave in candidati:
+            k = normalizza(nome)
+            if len(k) < 5 or not k.isalpha():
+                continue
+            if chiave.upper() in ambigue and chiave.upper() not in richieste and len(parole) != 1:
+                continue
+            massimo = 1 if len(k) < 9 else 2
+            errori = min(_distanza(p, _senza_ripetute(k)), _distanza(parola, k))
+            if errori <= massimo and (migliore is None or (errori, pos) < migliore[:2]):
+                migliore = (errori, pos, chiave)
+    return migliore[2] if migliore else None
 
 
 def leggi_messaggi(percorso: Path, base: str | None) -> dict[str, str]:

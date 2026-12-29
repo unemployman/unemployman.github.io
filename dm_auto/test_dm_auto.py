@@ -285,5 +285,40 @@ class TestClient(unittest.TestCase):
             d.urllib.request.urlopen = orig  # type: ignore[assignment]
 
 
+MSG_ERRORI = {"THAILANDIA": "t", "PIOGGIA": "p", "COSTA": "c", "AI": "a", "2027": "x", "LOOP": "l", "CAFFE": "k"}
+
+
+class ErroriDiBattitura(unittest.TestCase):
+    def trova(self, testo: str, richieste: frozenset[str] = frozenset()) -> str | None:
+        return d.trova_parola(
+            testo, list(MSG_ERRORI), {"AI", "COSTA", "2027", "THAILANDIA", "PIOGGIA"}, None, richieste
+        )
+
+    def test_un_errore_passa(self) -> None:
+        for testo, atteso in [
+            ("thailandai", "THAILANDIA"),
+            ("Tahilandia 😍", "THAILANDIA"),
+            ("pioggie", "PIOGGIA"),
+            ("PIOGIA!!", "PIOGGIA"),
+            ("caffeee", "CAFFE"),
+            ("cafe", "CAFFE"),
+            ("caffè per favore", "CAFFE"),
+            ("mi mandi caffr?", "CAFFE"),
+        ]:
+            with self.subTest(testo=testo):
+                self.assertEqual(self.trova(testo), atteso)
+
+    def test_ambigue_con_errore_solo_da_sole_o_se_chieste(self) -> None:
+        self.assertEqual(self.trova("coste"), "COSTA")
+        self.assertIsNone(self.trova("quanto coste"))
+        self.assertEqual(self.trova("me la mandi la pioggie", frozenset({"PIOGGIA"})), "PIOGGIA")
+        self.assertIsNone(self.trova("che pioggie ieri"))
+
+    def test_parole_corte_e_numeri_senza_tolleranza(self) -> None:
+        for testo in ["loo", "2028", "al", "lop", "bello", "costo della vita"]:
+            with self.subTest(testo=testo):
+                self.assertIsNone(self.trova(testo))
+
+
 if __name__ == "__main__":
     unittest.main()
