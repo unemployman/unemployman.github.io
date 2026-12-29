@@ -367,7 +367,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("rinnova", help="rinnova il token e aggiorna il Secret IG_TOKEN")
     a = p.parse_args(argv)
 
-    token = os.environ.get("IG_TOKEN", "")
+    token = os.environ.get("IG_TOKEN", "").strip()  # incollato dagli appunti può avere spazi o a capo
     if not token:
         print("manca IG_TOKEN nell'ambiente", file=sys.stderr)
         return 2
@@ -394,7 +394,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except ErroreApi as e:
         if e.codice in CODICI_TOKEN:
-            print(f"TOKEN NON VALIDO: rigenerarlo (PASSI.md, passo 6). {e}", file=sys.stderr)
+            tipo = "Instagram" if token.startswith("IG") else "Facebook" if token.startswith("EAA") else "sconosciuto"
+            print(f"TOKEN NON VALIDO ({len(token)} caratteri, tipo {tipo}): rigenerarlo (PASSI.md, passo 6). {e}", file=sys.stderr)
         elif e.codice in CODICI_LIMITE:
             print(f"limite di chiamate raggiunto, riprovo al prossimo giro. {e}", file=sys.stderr)
             return 0
