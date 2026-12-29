@@ -3,8 +3,8 @@
 # e manda i messaggi privati. Secret: IG_TOKEN. Variabile: DM_BASE_URL.
 name: dm-auto
 on:
-  # schedule: attivato dopo il giro di prova
-  #   - cron: "7-59/10 * * * *"
+  schedule:
+    - cron: "7-59/10 * * * *"
   workflow_dispatch:
     inputs:
       prova:
