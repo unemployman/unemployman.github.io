@@ -385,6 +385,21 @@ def main() -> int:
         msg_md += [f"**{g['chiave']}** ({g['titolo']})", "", *testo.split("\n"), ""]
         rr_md.append(f"| {g['chiave']} | {m['scorciatoia']} | {len(testo)} |")
         corpi_rr += [f"**Scorciatoia: {m['scorciatoia']}**", "", *testo.split("\n"), ""]
+    for chiave, m in dati.get("solo_mappa", {}).items():
+        mappa = elenchi.get(m["elenco"])
+        if not mappa:
+            errori.append(f"parola {chiave}: elenco «{m['elenco']}» senza link")
+            continue
+        testo = f"{m['saluto']} {mappa}\n{invito}\n{m['domanda']}"
+        for campo in ("saluto", "domanda"):
+            controlla_soldi(m[campo], f"messaggio {chiave}", errori)
+        if len(m["scorciatoia"]) > LIMITE_SCORCIATOIA:
+            errori.append(f"scorciatoia «{m['scorciatoia']}» oltre {LIMITE_SCORCIATOIA} caratteri")
+        if len(testo) > 400:
+            errori.append(f"messaggio {chiave}: {len(testo)} caratteri, oltre 400")
+        msg_md += [f"**{chiave}** ({m['titolo']})", "", *testo.split("\n"), ""]
+        rr_md.append(f"| {chiave} | {m['scorciatoia']} | {len(testo)} |")
+        corpi_rr += [f"**Scorciatoia: {m['scorciatoia']}**", "", *testo.split("\n"), ""]
     rr_md += ["", *corpi_rr]
 
     if errori:

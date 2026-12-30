@@ -294,5 +294,14 @@
       "domanda": "Dove vai? Ti dico cosa non saltare"
     }
   },
-  "invito": "Se ti va di non perderti le prossime, seguimi, ma solo se ti piace quello che faccio 😄"
+  "invito": "Se ti va di non perderti le prossime, seguimi, ma solo se ti piace quello che faccio 😄",
+  "solo_mappa": {
+    "CAFFE": {
+      "titolo": "Bali: caffè con vista",
+      "elenco": "UnemployMan · Bali caffè",
+      "scorciatoia": "caffe",
+      "saluto": "Ciao! Ecco la mappa dei caffè di Bali da salvare in Google Maps, quelli col tramonto sul mare compresi 👉",
+      "domanda": "Tu resti fino al cielo rosa o scappi subito?"
+    }
+  }
 }

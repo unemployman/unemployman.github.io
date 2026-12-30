@@ -43,3 +43,9 @@ Ciao! Ecco tutti i miei posti in Thailandia, zona per zona, col trucco di ognuno
 📍 E qui la mappa da salvare in Google Maps: https://maps.app.goo.gl/nFFoeQvJvoJzTw1z8
 Se ti va di non perderti le prossime, seguimi, ma solo se ti piace quello che faccio 😄
 Dove vai? Ti dico cosa non saltare
+
+**CAFFE** (Bali: caffè con vista)
+
+Ciao! Ecco la mappa dei caffè di Bali da salvare in Google Maps, quelli col tramonto sul mare compresi 👉 https://maps.app.goo.gl/FnBmY1TwoShtR6nQ8
+Se ti va di non perderti le prossime, seguimi, ma solo se ti piace quello che faccio 😄
+Tu resti fino al cielo rosa o scappi subito?
