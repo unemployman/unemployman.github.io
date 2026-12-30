@@ -25,8 +25,8 @@
   },
   "firma": "🤖 Messaggio automatico: per tutto il resto scrivimi pure qui.",
   "risponditore": {
-    "_nota": "Risposte pubbliche scritte da Claude ai commenti senza parola chiave (risponditore.py). attivo false: solo bozze nel log del workflow. Si accende solo col sì di Marco.",
-    "attivo": false,
+    "_nota": "Risposte pubbliche scritte da Claude ai commenti senza parola chiave (risponditore.py). attivo false: solo bozze nel log del workflow. Acceso il 30/12/2026 col sì di Marco.",
+    "attivo": true,
     "giorni": 3,
     "max_per_giro": 15,
     "modello": "claude-opus-5-6"
